@@ -366,7 +366,7 @@ footer .social-icon{width:17px;height:17px;vertical-align:middle;flex:0 0 17px}
   <div class="code-category" id="allPlayersSection">
    <div class="category-title"><div class="category-heading"><h3>For All Players</h3><span class="code-active-count" id="allPlayersActiveCount">6 LISTED</span></div><small>For eligible new and existing accounts; availability can vary by code.</small></div>
    <div class="code-grid" id="allPlayersGrid">
-<article class="code-card"><div class="code-top"><span class="code-name">2GTL00BOX4ALL</span><span class="pill promo-code-status allplayers">UNVERIFIED</span></div><div class="reward">Rewards, eligibility and expiry pending verification.</div><small class="code-last-checked">Listed 4 Dec 2026 · User submitted · Unverified</small></article>
+<article class="code-card"><div class="code-top"><span class="code-name">2GTL00BOX4ALL</span><span class="pill promo-code-status allplayers">VERIFIED</span></div><div class="reward">270 A-Coins, 202,700 Credits, 5 Tokens, 2 Free Crates · Eligibility and expiry not confirmed</div><small class="code-last-checked">In-game verified by MechNova · 4 Dec 2026</small></article>
 <article class="code-card"><div class="code-top"><span class="code-name">D1SCORD150K</span><span class="pill promo-code-status allplayers">ALL PLAYERS</span></div><div class="reward">150,000 Credits, 150 Elite Mod Parts, 1 Champion Crate · Listed expiry: 28 Nov 2026, 5:29 AM IST</div><small class="code-last-checked">Listed 27 Nov 2026 · Plarium announcement</small></article>
 <article class="code-card"><div class="code-top"><span class="code-name">MABF2026</span><span class="pill promo-code-status allplayers">ALL PLAYERS</span></div><div class="reward">200 A-Coins, 30,000 Credits, 5 Fortune Keys, 1 Prodigy Crate · Listed expiry: 30 Nov 2026, 5:29 AM IST</div><small class="code-last-checked">Listed 26 Nov 2026 · Plarium forum</small></article>
 <article class="code-card"><div class="code-top"><span class="code-name">MIDGAMECHANNEL4ALL</span><span class="pill promo-code-status allplayers">ALL PLAYERS</span></div><div class="reward">100,000 Credits, 1 Gold Crate, 1 Amateur Crate, 1 Prodigy Crate · Listed expiry: 2026-12-01</div><small class="code-last-checked">In-game checked by MechNova</small></article>
@@ -799,7 +799,7 @@ footer .social-icon{width:17px;height:17px;vertical-align:middle;flex:0 0 17px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const codes = [
- { "code": "2GTL00BOX4ALL", "type": "allplayers", "reward": "Rewards, eligibility and expiry pending verification.", "listingNote": "Listed 4 Dec 2026 · User submitted · Unverified" },
+ { "code": "2GTL00BOX4ALL", "type": "allplayers", "reward": "270 A-Coins, 202,700 Credits, 5 Tokens, 2 Free Crates · Eligibility and expiry not confirmed", "listingNote": "In-game verified by MechNova · 4 Dec 2026" },
  {
   "code": "D1SCORD150K",
   "type": "allplayers",
@@ -1206,7 +1206,7 @@ function renderCodes(){
    name.textContent=c.code;
    name.setAttribute("aria-label","Promo code "+c.code);
    const effectiveType=getEffectiveCodeType(c);
-   const badge=document.createElement("span");badge.className="pill promo-code-status "+effectiveType;badge.textContent=c.code==="2GTL00BOX4ALL"?"UNVERIFIED":effectiveType==="expired"?"EXPIRED":effectiveType==="newplayers"?"NEW PLAYERS":effectiveType==="returningplayers"?"RETURNING PLAYERS":"ALL PLAYERS";
+   const badge=document.createElement("span");badge.className="pill promo-code-status "+effectiveType;badge.textContent=c.code==="2GTL00BOX4ALL"?"VERIFIED":effectiveType==="expired"?"EXPIRED":effectiveType==="newplayers"?"NEW PLAYERS":effectiveType==="returningplayers"?"RETURNING PLAYERS":"ALL PLAYERS";
    top.append(name,badge);
    if(effectiveType!=="expired"){
     const btn=document.createElement("button");btn.className="card-btn promo-code-copy";btn.type="button";btn.setAttribute("aria-label","Copy promo code "+c.code);btn.textContent="⧉";
