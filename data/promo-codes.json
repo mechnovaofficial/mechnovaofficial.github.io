@@ -1,11 +1,24 @@
 [
   {
+    "code": "2GTL00TBOX4ALL",
+    "type": "allplayers",
+    "reward": "270 A-Coins, 202,700 Credits, 5 Tokens, 2 Free Crates",
+    "listingNote": "Updated 8 Dec 2026 · MechNova reward screenshot (4 Dec 2026) · Use two zeros (00) in L00T, not letter O · Expiry not announced; current redemption not independently tested.",
+    "sourceUrl": "https://forum.plarium.com/de/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/"
+  },
+  {
+    "code": "CITADEL",
+    "type": "newplayers",
+    "reward": "Rank 3 Legendary Citadel Mech, 200 A-Coins, 100,000 Credits, 1 Free Crate",
+    "listingNote": "Listed 8 Dec 2026 · New players only · MechNova reward screenshot (7 Dec 2026) · Exact account-age window and promo expiry not confirmed."
+  },
+  {
     "code": "D1SCORD150K",
     "type": "allplayers",
     "reward": "150,000 Credits, 150 Elite Mod Parts, 1 Champion Crate",
     "expiresAtUTC": "2026-11-27T23:59:00Z",
     "expiryLabel": "28 Nov 2026, 5:29 AM IST",
-    "listingNote": "Listed 27 Nov 2026 \u00b7 Plarium announcement"
+    "listingNote": "Listed 27 Nov 2026 · Plarium announcement"
   },
   {
     "code": "MABF2026",
@@ -13,7 +26,7 @@
     "reward": "200 A-Coins, 30,000 Credits, 5 Fortune Keys, 1 Prodigy Crate",
     "expiresAtUTC": "2026-11-29T23:59:00Z",
     "expiryLabel": "30 Nov 2026, 5:29 AM IST",
-    "listingNote": "Listed 26 Nov 2026 \u00b7 Plarium forum"
+    "listingNote": "Listed 26 Nov 2026 · Plarium forum"
   },
   {
     "code": "MIDGAMECHANNEL4ALL",
