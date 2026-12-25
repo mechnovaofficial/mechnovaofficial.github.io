@@ -1,256 +1,416 @@
 [
   {
+    "code": "STORE.MECHARENA.GAME",
+    "type": "expired",
+    "reward": "300 A-Coins, 50,000 Credits, 1 Prodigy Crate",
+    "expiresAtUTC": "2026-12-22T23:59:00Z",
+    "expiryLabel": "23 Dec 2026, 5:29 AM IST",
+    "listingNote": "Listed 16 Dec 2026 · Enter the code exactly as shown, including both dots, in the official Mech Arena Store. Collect your reward from the in-game Inbox.",
+    "sourceUrl": "https://forum.plarium.com/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/",
+    "sourceLabel": "Plarium forum · moderator post",
+    "reviewed": "2026-12-22",
+    "audience": "All players"
+  },
+  {
     "code": "2GTL00TBOX4ALL",
     "type": "allplayers",
-    "reward": "270 A-Coins, 202,700 Credits, 5 Tokens, 2 Free Crates",
-    "listingNote": "Updated 8 Dec 2026 · MechNova reward screenshot (4 Dec 2026) · Use two zeros (00) in L00T, not letter O · Expiry not announced; current redemption not independently tested.",
-    "sourceUrl": "https://forum.plarium.com/de/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/"
+    "reward": "270 A-Coins and 202,700 Credits",
+    "listingNote": "Two zeros in L00T. The 4 Dec record and forum disagree about extra crates and tokens. Extras unconfirmed.",
+    "sourceUrl": "https://forum.plarium.com/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/",
+    "sourceLabel": "Plarium forum · moderator post",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "CITADEL",
     "type": "newplayers",
     "reward": "Rank 3 Legendary Citadel Mech, 200 A-Coins, 100,000 Credits, 1 Free Crate",
-    "listingNote": "Listed 8 Dec 2026 · New players only · MechNova reward screenshot (7 Dec 2026) · Exact account-age window and promo expiry not confirmed."
+    "listingNote": "Listed 8 Dec 2026 · New players only · MechNova reward screenshot (7 Dec 2026) · Exact account-age window and promo expiry not confirmed.",
+    "sourceLabel": "Gamerch community listing",
+    "sourceUrl": "https://gamerch.com/mecharena-zundamon/1041329",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "D1SCORD150K",
-    "type": "allplayers",
+    "type": "expired",
     "reward": "150,000 Credits, 150 Elite Mod Parts, 1 Champion Crate",
     "expiresAtUTC": "2026-11-27T23:59:00Z",
     "expiryLabel": "28 Nov 2026, 5:29 AM IST",
-    "listingNote": "Listed 27 Nov 2026 · Plarium announcement"
+    "listingNote": "Listed 27 Nov 2026 · Plarium announcement",
+    "audience": "All players",
+    "sourceLabel": "GamesRadar listing",
+    "sourceUrl": "https://www.gamesradar.com/games/third-person-shooter/mech-arena-codes/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MABF2026",
-    "type": "allplayers",
+    "type": "expired",
     "reward": "200 A-Coins, 30,000 Credits, 5 Fortune Keys, 1 Prodigy Crate",
     "expiresAtUTC": "2026-11-29T23:59:00Z",
     "expiryLabel": "30 Nov 2026, 5:29 AM IST",
-    "listingNote": "Listed 26 Nov 2026 · Plarium forum"
+    "listingNote": "Listed 26 Nov 2026 · Plarium forum",
+    "audience": "All players",
+    "sourceLabel": "GamesRadar listing",
+    "sourceUrl": "https://www.gamesradar.com/games/third-person-shooter/mech-arena-codes/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MIDGAMECHANNEL4ALL",
-    "type": "allplayers",
+    "type": "expired",
     "reward": "100,000 Credits, 1 Gold Crate, 1 Amateur Crate, 1 Prodigy Crate",
-    "expiresAt": "2026-12-01"
+    "expiresAt": "2026-12-01",
+    "audience": "All players",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MIDRUSHGAME",
     "type": "allplayers",
-    "reward": "100,000 Credits, 1 Gold Crate, 1 Amateur Crate, 1 Prodigy Crate"
+    "reward": "100,000 Credits, 1 Gold Crate, 1 Amateur Crate, 1 Prodigy Crate",
+    "sourceLabel": "GamesRadar listing",
+    "sourceUrl": "https://www.gamesradar.com/games/third-person-shooter/mech-arena-codes/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "SPOOKYSHOT",
     "type": "allplayers",
-    "reward": "Five Epic skins for Ares, Tengu, Killshot, Scorpius and Eclipse"
+    "reward": "Five Epic skins for Ares, Tengu, Killshot, Scorpius and Eclipse",
+    "sourceLabel": "Plarium forum · moderator post",
+    "sourceUrl": "https://forum.plarium.com/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MECHALLOWEEN",
-    "type": "allplayers",
+    "type": "expired",
     "reward": "200 A-Coins, 31,100 Credits, 13 Fortune Keys, 1 Prodigy Crate",
     "videoId": "3_3Q7S1eOi8",
-    "videoPublished": "2026-11-03"
+    "videoPublished": "2026-11-03",
+    "audience": "All players",
+    "sourceLabel": "GamesRadar listing",
+    "sourceUrl": "https://www.gamesradar.com/games/third-person-shooter/mech-arena-codes/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "2GTCHEST",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova coverage",
+    "sourceUrl": "/blog.html#records",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "GRASSHOPPER",
     "type": "newplayers",
-    "reward": "Rank 3 Lacewing, 200 A-Coins, 100,000 Credits, 1 Prodigy Crate"
+    "reward": "Rank 3 Lacewing, 200 A-Coins, 100,000 Credits, 1 Prodigy Crate",
+    "sourceLabel": "Plarium forum · moderator post",
+    "sourceUrl": "https://forum.plarium.com/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "CHILLBOT",
     "type": "newplayers",
-    "reward": "Rank 3 Blizzfrost, 200 A-Coins, 100,000 Credits, 1 Prodigy Crate"
+    "reward": "Rank 3 Blizzfrost, 200 A-Coins, 100,000 Credits, 1 Prodigy Crate",
+    "sourceLabel": "Plarium forum · moderator post",
+    "sourceUrl": "https://forum.plarium.com/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "WARTEX",
     "type": "newplayers",
-    "reward": "Rank 3 Vortex, 200 A-Coins, 100,000 Credits, 1 Prodigy Crate"
+    "reward": "Rank 3 Vortex, 200 A-Coins, 100,000 Credits, 1 Prodigy Crate",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "BACKTRACK",
     "type": "newplayers",
-    "reward": "Rank 3 Redeemer, 200 A-Coins, 100,000 Credits, 1 Prodigy Crate"
+    "reward": "Rank 3 Redeemer, 200 A-Coins, 100,000 Credits, 1 Prodigy Crate",
+    "sourceLabel": "MechNova coverage",
+    "sourceUrl": "/blog.html#records",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "ROBOTRUSH",
     "type": "newplayers",
-    "reward": "Rank 3 Shadow, 200 A-Coins, 50,000 Credits"
+    "reward": "Rank 3 Shadow, 200 A-Coins, 50,000 Credits",
+    "sourceLabel": "Plarium forum · moderator post",
+    "sourceUrl": "https://forum.plarium.com/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "BIGMECH",
     "type": "newplayers",
-    "reward": "Rank 3 Blockhorn, 200 A-Coins, 1 Prodigy Crate"
+    "reward": "Rank 3 Blockhorn, 200 A-Coins, 1 Prodigy Crate",
+    "sourceLabel": "Plarium forum · moderator post",
+    "sourceUrl": "https://forum.plarium.com/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "IMBACKBABY",
     "type": "returningplayers",
-    "reward": "Rank 3 Blockhorn, 200 A-Coins, 1 Prodigy Crate"
+    "reward": "Rank 3 Blockhorn, 200 A-Coins, 1 Prodigy Crate",
+    "sourceLabel": "Plarium forum · moderator post",
+    "sourceUrl": "https://forum.plarium.com/mech-arena/702_game-discussion/1759149_active-promo-codes---10th-june--2026/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "BLASTZONE",
     "type": "returningplayers",
-    "reward": "Rank 3 Guardian"
+    "reward": "Rank 3 Guardian",
+    "sourceLabel": "MechNova coverage",
+    "sourceUrl": "/blog.html#records",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "TRICKORFEAR",
     "type": "newplayers",
     "reward": "200 A-Coins, 31,100 Credits, 13 Fortune Keys",
     "videoId": "01ZkRORyJt4",
-    "videoPublished": "2026-10-30"
+    "videoPublished": "2026-10-30",
+    "listingNote": "Historical offer. Current eligibility and extra items unconfirmed.",
+    "sourceLabel": "MechNova coverage",
+    "sourceUrl": "/blog.html#records",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "ROSHAN1",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "ENERGIZED",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "GamesRadar listing",
+    "sourceUrl": "https://www.gamesradar.com/games/third-person-shooter/mech-arena-codes/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "TGIBF",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "HOLIDAYMECH",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "2GTLOADOUT",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "GamesRadar listing",
+    "sourceUrl": "https://www.gamesradar.com/games/third-person-shooter/mech-arena-codes/",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MIDPILOTUP",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "2GTLOVEMECH",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "F4CEB00K",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "500KSTORE.PLARIUM.COM",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "FOR42",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "OLDSMIDGAME",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MELEEREADY4",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "SPRINGHAPPY26",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MIDMECH",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "CYBERMECH",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "SPOOKYSEASON",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "HAPPYBDAYMA",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "BACKTO5V5",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "SLINGSHOT",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "ILOVEMIDGAME",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MIDTENGUGIFT",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "BLASTZONE2GT",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "SUMMER4ALL",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "SUMMERPILOTS",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "PLARIUMSWEET16",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MECH4YEARS",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "FIREPOWER",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MECFEAST",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "GGTBONUS",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   },
   {
     "code": "MIDGAME",
     "type": "expired",
-    "reward": "Expired code"
+    "reward": "Expired code",
+    "sourceLabel": "MechNova archive",
+    "sourceUrl": "/editorial-policy.html",
+    "reviewed": "2026-12-22"
   }
 ]
