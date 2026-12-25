@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="google-adsense-account" content="ca-pub-9952851746157803">
-<meta charset="UTF-8"><!-- security:start --><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://www.gstatic.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://apis.google.com 'sha256-Eq8uDtzrz+OJylhiYMAQZGIEnL3p+nU7uZKixZDL+7w=' 'sha256-Bx4ZY8fqWJBnmA0JsRgjNVTxr3YypdTqrTwlb0BVe8c=' 'sha256-PUeJ5Scg+kljoLN9pKh39IGsVUqWHXYePpAR7SJraQc='"><!-- security:end -->
+<meta charset="UTF-8"><!-- security:start --><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="frame-src 'self' https://*.firebaseapp.com https://www.youtube.com https://www.youtube-nocookie.com https://translate.google.com https://translate.googleapis.com https://www.google.com https://recaptcha.google.com; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://www.gstatic.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://apis.google.com 'sha256-J5ohTiqhC9VHXuar1CdbStdwwwc28KxvgDGhqJBp6cc=' 'sha256-Bx4ZY8fqWJBnmA0JsRgjNVTxr3YypdTqrTwlb0BVe8c=' 'sha256-PUeJ5Scg+kljoLN9pKh39IGsVUqWHXYePpAR7SJraQc='"><!-- security:end -->
 <link rel="preload" as="image" href="/images/mechnova-banner.webp?v=4" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="mn-site-revision" content="20261222-source-review">
@@ -608,7 +608,8 @@ footer .social-icon{width:17px;height:17px;vertical-align:middle;flex:0 0 17px}
     </form>
    </div>
    <div id="adminDashboard" hidden>
-<details><summary>Owner security and backups</summary><p>Automatic sign-out after 15 minutes of inactivity. The last 15 pre-edit copies of public content and actions are stored only in this browser. Download a copy before clearing site data.</p><div id="archiveList"></div><a href="https://github.com/settings/security" rel="noreferrer">GitHub security settings</a></details>
+<details><summary>Owner security and backups</summary><p>Automatic sign-out after 15 minutes of inactivity. Before each change the editor verifies a private Firestore copy of public codes and settings. A backup records an attempted edit, not its outcome. When browser storage is available, the latest 15 local copies also include the outcome.</p>
+<button type="button" id="loadCloud">Refresh cloud history</button><p role="status" id="cloudMessage"></p><div id="cloudList"></div><h3>This browser</h3><div id="archiveList"></div><a href="https://github.com/settings/security" rel="noreferrer">GitHub security settings</a></details>
     <div class="admin-topbar"><div><div class="admin-kicker"><span class="mn-brand-name">MECHNOVA</span> CONTROL CENTER</div><h2>Admin Panel <span>— Pack Manager</span></h2><p>Manage website content, earning sections, Starter Packs, Bonus Packs and promo codes.</p></div><div class="admin-top-actions"><a class="btn secondary" href="#home">◉ View Website</a><button class="mini-btn" id="adminLogout" type="button">⇥ Logout</button></div></div>
     <div class="admin-shell">
      <aside class="admin-side-nav" aria-label="Admin sections">
@@ -1679,8 +1680,10 @@ if(typeof firebase === "undefined" || !firebase.initializeApp){
 }
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
+const adminSession=auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).then(()=>true,()=>false);
 const db = firebase.firestore();
 function requireOwner(){
+ if(window.top!==window.self)throw Error("Open the editor in a separate tab.")
  if(auth.currentUser?.uid!==ADMIN_UID)throw Error("Sign in as the owner first.")
 }
 let idleTimer
@@ -1734,15 +1737,77 @@ async function archiveWrite(row){
   })
  }finally{local.close()}
 }
+async function createOwnerSnapshot(row){
+ requireOwner()
+ const payload=JSON.stringify({time:row.time,codes:row.codes,settings:row.settings})
+ if(new TextEncoder().encode(payload).length>950000)throw Error("Backup exceeds the archive size limit. No changes saved.")
+ const archive=db.collection("ownerSnapshots").doc()
+ await archive.set({operation:row.operation,created:firebase.firestore.FieldValue.serverTimestamp(),payload})
+ requireOwner()
+ const check=await archive.get({source:"server"})
+ if(!check.exists||check.data().payload!==payload)throw Error("Cloud backup could not be verified. No changes saved.")
+ return archive.id
+}
 async function protectedChange(operation,save){
  requireOwner()
  const [snap,settings]=await Promise.all([db.collection("promoCodes").get({source:"server"}),db.collection("siteSettings").doc("public").get({source:"server"})])
- const row={time:new Date().toISOString(),operation,status:"pending",codes:snap.docs.map(d=>({id:d.id,data:d.data()})),settings:settings.data()||{}}
- await archiveWrite(row)
+ const row={time:new Date().toISOString(),operation,status:"pending",codes:snap.docs.map(d=>({id:d.id,data:d.data()})),settings:settings.exists?settings.data():null}
+ row.snapshot=await createOwnerSnapshot(row)
+ let local=true
+ try{await archiveWrite(row)}catch{local=false;$("archiveList").textContent="Local copies unavailable. Cloud backup verified."}
  requireOwner()
  try{await save();row.status="saved"}catch(e){row.status="failed";throw e}
- finally{try{await archiveWrite(row);await archiveList()}catch{$("archiveList").textContent="Could not refresh local history."}}
+ finally{
+  if(local)try{await archiveWrite(row);await archiveList()}catch{$("archiveList").textContent="Could not refresh local history."}
+  $("cloudList").replaceChildren()
+  $("cloudMessage").textContent="Refresh cloud history to review the latest backup."
+ }
 }
+async function showCloudCopies(){
+ requireOwner()
+ const out=$("cloudList")
+ out.replaceChildren()
+ $("cloudMessage").textContent="Loading recent copies…"
+ const recent=await db.collection("ownerSnapshots").orderBy("created","desc").limit(15).get({source:"server"})
+ requireOwner()
+ for(const doc of recent.docs){
+  const record=doc.data(),snapshot=JSON.parse(record.payload)
+  const line=document.createElement("details"),title=document.createElement("summary")
+  title.textContent=record.created.toDate().toISOString()+" · Before "+record.operation+" · "+snapshot.codes.length+" codes"
+  line.append(title)
+  const download=document.createElement("button")
+  download.type="button";download.textContent="Download JSON"
+  download.onclick=()=>{
+   requireOwner()
+   const a=document.createElement("a")
+   a.href=URL.createObjectURL(new Blob([record.payload],{type:"application/json"}))
+   a.download="mechnova-"+doc.id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+  }
+  line.append(download)
+  const entries=snapshot.codes.map(c=>({collection:"promoCodes",id:c.id,value:c.data,label:"Code · "+c.id}))
+  if(snapshot.settings)entries.unshift({collection:"siteSettings",id:"public",value:snapshot.settings,label:"All public settings"})
+  if(entries.length){
+   const list=document.createElement("select"),restore=document.createElement("button")
+   list.setAttribute("aria-label","Record to restore")
+   entries.forEach((item,i)=>list.add(new Option(item.label,String(i))))
+   restore.type="button";restore.textContent="Restore selected record"
+   restore.onclick=async()=>{
+    const entry=entries[Number(list.value)]
+    if(!entry||!entry.id||entry.id.includes("/")||!confirm("Replace "+entry.label+" with the version from "+snapshot.time+"? A new backup will be saved first."))return
+    restore.disabled=true
+    try{
+     await protectedChange("Restore record",()=>db.collection(entry.collection).doc(entry.id).set(entry.value))
+     $("cloudMessage").textContent="Restored "+entry.label+". Reload the page to review."
+    }catch(e){$("cloudMessage").textContent=e.message}
+    finally{restore.disabled=false}
+   }
+   line.append(list,restore)
+  }
+  out.append(line)
+ }
+ $("cloudMessage").textContent=recent.empty?"No cloud backups yet. The next edit will create one.":"Latest 15 backups. Times are in UTC."
+}
+$("loadCloud").onclick=()=>showCloudCopies().catch(e=>{$("cloudMessage").textContent=e.message})
 
 const SITE_DEFAULTS={brand:"MechNova",heroTitle:"MECH ARENA\nPROMO CODES",heroDesc:"Mech Arena promo code listings, reward details, player eligibility, packs, and safe redemption steps. Check each code’s source status and confirm it in-game.",heroBg:"",logoUrl:"",bg:"#061323",accent:"#21d5ff",secondary:"#a78bfa",font:"Inter,Arial,sans-serif",video1:"https://youtu.be/T9oooL3MBuI",videoTitle1:"Latest Promo Codes & Free Rewards",video2:"https://youtu.be/01UJPZTwUn4",videoTitle2:"MechNova Mech Arena Showcase",youtube:"https://www.youtube.com/@OfficialMechNova",discord:"https://discord.gg/W5vGjBkgz",instagram:"https://www.instagram.com/mechnovaofficial?stkn=MWMyYnNqdWs0aWJ2Zw==",customTitle:"",customText:""};
 function safeUrl(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch(_){return ""}}
@@ -1794,6 +1859,10 @@ async function loadSiteSettings(){try{const doc=await db.collection("siteSetting
 let adminDocs = [];
 let editingDocId = null;
 const adminPanel = $("adminPanel");
+if(window.top!==window.self){
+ adminPanel.remove();$("adminToggle").hidden=true
+ throw Error("Open MechNova directly to access the editor.")
+}
 if(new URLSearchParams(location.search).get("admin")==="1"){
  $("adminToggle").hidden=false;
  adminPanel.classList.add("visible");
@@ -1919,10 +1988,11 @@ async function refreshAdminCodes(){
 $("adminLoginForm").addEventListener("submit",async event=>{
   event.preventDefault(); setAdminStatus("लॉगिन की जाँच हो रही है…");
   try{
+    if(window.self!==window.top)return
     const now=Date.now(),recent=JSON.parse(localStorage.getItem("mn-attempts")||"[]").filter(t=>now-t<600000)
     if(recent.length>=5){setAdminStatus("Please wait up to 10 minutes before trying again.",true);return}
     localStorage.setItem("mn-attempts",JSON.stringify([...recent,now]))
-    await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)
+    if(!await adminSession)throw Error("Session storage required")
     await auth.signInWithEmailAndPassword($("adminEmail").value.trim(),$("adminPassword").value)
     if(auth.currentUser?.uid===ADMIN_UID)localStorage.removeItem("mn-attempts")
   }catch(err){
@@ -1945,7 +2015,7 @@ $("codeForm").addEventListener("submit",async event=>{
     const lastCheckedAt=$("editLastChecked").value||(sameCode?dateInputValue(previous.lastCheckedAt):"");
     const expiresAt=$("editExpiresAt").value;
     const payload={code,type,reward,expiresAt:expiresAt||null};
-    if($("editSource").value){payload.sourceUrl=$("editSource").value;payload.sourceLabel="Submitted evidence";payload.reviewed=new Date().toISOString().slice(0,10)}
+    if($("editSource").value){payload.sourceUrl=safeUrl($("editSource").value);if(!payload.sourceUrl)throw Error("Use a valid HTTPS evidence link.");payload.sourceLabel="Submitted evidence";payload.reviewed=new Date().toISOString().slice(0,10)}
     if(lastCheckedAt)payload.lastCheckedAt=lastCheckedAt;
     else if(previous&&!sameCode&&Object.prototype.hasOwnProperty.call(previous,"lastCheckedAt"))payload.lastCheckedAt=firebase.firestore.FieldValue.delete();
     await protectedChange("Save code",()=>db.collection("promoCodes").doc(id).set(payload,{merge:true}));
@@ -2066,13 +2136,14 @@ document.querySelectorAll("[data-admin-target]").forEach(button=>button.addEvent
 
 auth.onAuthStateChanged(async user=>{
   if(user && user.uid===ADMIN_UID){
+    if(!await adminSession){await auth.signOut();return}
     resetIdle();archiveList().catch(()=>{$("archiveList").textContent="Local storage unavailable."});
     $("adminLoginBox").hidden=true; $("adminDashboard").hidden=false; showAdminPanel();
     setAdminStatus("Signed in as authorized admin. Loading codes…");
     try{await refreshAdminCodes();setAdminStatus("Ready. Changes save to Firestore.");}
     catch(err){setAdminStatus(err.message||"Could not load admin data. Check Firestore Rules.",true);}
   }else{
-    clearTimeout(idleTimer);$("archiveList").replaceChildren();if(user) await auth.signOut();
+    clearTimeout(idleTimer);$("archiveList").replaceChildren();$("cloudList").replaceChildren();$("cloudMessage").textContent="";if(user) await auth.signOut();
     $("adminLoginBox").hidden=false; $("adminDashboard").hidden=true;
     if(user) setAdminStatus("This account is not authorized as the site admin.",true);
   }

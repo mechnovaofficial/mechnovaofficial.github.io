@@ -63,7 +63,7 @@ def security_metadata():
         for attrs,body in re.findall(r'<script\b([^>]*)>(.*?)</script>',s,re.S|re.I):
             if body.strip() and 'src=' not in attrs and 'json' not in attrs:
                 hashes.append("'sha256-"+base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()+"'")
-        policy="base-uri 'none'; object-src 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://www.gstatic.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://apis.google.com "+' '.join(hashes)
+        policy="frame-src 'self' https://*.firebaseapp.com https://www.youtube.com https://www.youtube-nocookie.com https://translate.google.com https://translate.googleapis.com https://www.google.com https://recaptcha.google.com; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://www.gstatic.com https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://apis.google.com "+' '.join(hashes)
         meta='<!-- security:start --><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="'+policy+'"><!-- security:end -->'
         s,n=re.subn(r'<meta charset=[^>]+>',lambda m:m[0]+meta,s,count=1,flags=re.I)
         assert n,p
